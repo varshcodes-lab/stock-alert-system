@@ -1,6 +1,11 @@
 
 
 import pandas as pd
+"""
+RSI Indicator Module
+
+Calculates Relative Strength Index (RSI) for intraday signals.
+"""
 
 
 def calculate_rsi(prices, period=14):

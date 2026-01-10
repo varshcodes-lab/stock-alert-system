@@ -24,8 +24,12 @@ def calculate_rsi(prices, period=14):
     gain = delta.where(delta > 0, 0.0)
     loss = -delta.where(delta < 0, 0.0)
 
+    # Calculate average gain over the lookback period
     avg_gain = gain.rolling(window=period).mean()
+
+# Calculate average loss over the lookback period
     avg_loss = loss.rolling(window=period).mean()
+
 
     rs = avg_gain / avg_loss
     rsi = 100 - (100 / (1 + rs))
